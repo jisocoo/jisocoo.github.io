@@ -3,86 +3,138 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的个人主页</title>
+    <title>jisocoo</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
+
         body {
-            font-family: system-ui, -apple-system, sans-serif;
-            background-color: #f7f9fc;
-            color: #2d3748;
-            line-height: 1.7;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background-color: #fff;
+            color: #111;
+            line-height: 1.65;
         }
-        .container {
-            max-width: 650px;
-            margin: 80px auto;
-            padding: 0 24px;
-        }
-        .card {
+
+        header {
             background: #ffffff;
-            padding: 48px 40px;
-            border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-bottom: 1px solid #e5e5e5;
+            padding: 24px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        h1 {
-            font-size: 32px;
-            margin-bottom: 12px;
-            color: #1a202c;
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #111;
         }
-        .subtitle {
-            color: #718096;
-            font-size: 16px;
-            margin-bottom: 32px;
-        }
-        p {
-            margin-bottom: 20px;
-            font-size: 16px;
-        }
-        .links {
-            margin-top: 36px;
-        }
-        .links a {
-            display: inline‑block;
+
+        nav a {
+            margin-left: 32px;
             text-decoration: none;
-            color: #2b6cb0;
-            border: 1px solid #2b6cb0;
-            padding: 10px 20px;
-            border‑radius: 8px;
-            margin-right:12px;
-            margin-bottom:12px;
-            transition: 0.2s;
+            color: #111;
+            font-size: 20px;
+            transition: color 0.2s;
         }
-        .links a:hover {
-            background-color:#2b6cb0;
-            color:white;
+
+        nav a:hover {
+            color: #e63946;
         }
+
+        .hero {
+            min-height: calc(100vh - 146px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background: #ffffff;
+            text-align: center;
+            padding: 60px 24px;
+        }
+
+        .hero h1 {
+            font-size: 80px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+            /* flex布局，子元素底部对齐 */
+            display: inline-flex;
+            align-items: flex-end;
+            gap:12px;
+        }
+
+        .red-line {
+            width: 120px;
+            height: 4px;
+            background: #e63946;
+            margin: 0 auto 32px;
+        }
+
+        .hero p {
+            font-size: 28px;
+            color: #555;
+            line-height: 2;
+        }
+
         footer {
-            margin-top:40px;
-            text-align:center;
-            font-size:13px;
-            color:#a0aec0;
+            background-color: #000000;
+            color: #bbbbbb;
+            text-align: center;
+            padding: 32px 20px;
+        }
+
+        footer p {
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 16px;
+                padding: 16px 24px;
+            }
+
+            nav a {
+                margin: 0 12px;
+                font-size: 16px;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+                gap:8px;
+            }
+            .hero p{
+                font-size:20px;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="card">
-            <h1>你好，我是某某</h1>
-            <div class="subtitle">个人主页 | 作品集站点</div>
 
-            <p>欢迎来到我的个人网站。</p>
-            <p>这里用来记录我的学习、项目与日常。你可以修改本页面文字，换成你自己的介绍。</p>
+    <header>
+        <div class="logo">jisocoo</div>
+        <nav>
+            <a href="#">nostalgia</a>
+        </nav>
+    </header>
 
-            <div class="links">
-                <a href="#">我的项目</a>
-                <a href="#">关于我</a>
-                <a href="#">联系我</a>
-            </div>
-        </div>
-        <footer>© 2026 All rights reserved</footer>
-    </div>
+    <section class="hero">
+        <h1>
+            <span>HELLO</span>
+            <span>:)</span>
+        </h1>
+        <div class="red-line"></div>
+        <p>我未曾珍惜的，我不再拥有。</p>
+    </section>
+
+    <footer>
+        <p>© 2025 jisocoo. All rights reserved.</p>
+    </footer>
+
 </body>
 </html>
