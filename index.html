@@ -13,18 +13,83 @@
 
         body {
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            background-color: #fff;
             color: #111;
             line-height: 1.65;
+            overflow-x: hidden;
+            background: #ffffff;
+        }
+
+        .bg-flow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-flow .blob {
+            position: absolute;
+            width: 520px;
+            height: 520px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.18;
+            animation: drift 18s ease-in-out infinite;
+        }
+
+        .bg-flow .blob:nth-child(1) {
+            top: -120px;
+            left: -100px;
+            background: #e63946;
+            animation-delay: 0s;
+        }
+
+        .bg-flow .blob:nth-child(2) {
+            top: 20%;
+            right: -120px;
+            background: #ffb3c1;
+            animation-delay: 6s;
+        }
+
+        .bg-flow .blob:nth-child(3) {
+            bottom: -100px;
+            left: 30%;
+            background: #ff8fab;
+            animation-delay: 12s;
+        }
+
+        .bg-flow .blob:nth-child(4) {
+            top: 40%;
+            left: 20%;
+            background: #ffffff;
+            opacity: 0.35;
+            animation-delay: 4s;
+        }
+
+        @keyframes drift {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(40px, -30px) scale(1.08);
+            }
+            66% {
+                transform: translate(-30px, 30px) scale(1.04);
+            }
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
         }
 
         header {
-            background: #ffffff;
-            border-bottom: 1px solid #e5e5e5;
+            background: transparent;
             padding: 24px 48px;
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-start;
             align-items: center;
+            border-bottom: none;
         }
 
         .logo {
@@ -34,16 +99,8 @@
             color: #111;
         }
 
-        nav a {
-            margin-left: 32px;
-            text-decoration: none;
-            color: #111;
-            font-size: 20px;
-            transition: color 0.2s;
-        }
-
-        nav a:hover {
-            color: #e63946;
+        nav {
+            display: none;
         }
 
         .hero {
@@ -52,9 +109,10 @@
             align-items: center;
             justify-content: center;
             flex-direction: column;
-            background: #ffffff;
             text-align: center;
             padding: 60px 24px;
+            position: relative;
+            z-index: 1;
         }
 
         .hero h1 {
@@ -64,7 +122,7 @@
             margin-bottom: 24px;
             display: inline-flex;
             align-items: flex-end;
-            gap:12px;
+            gap: 12px;
         }
 
         .red-line {
@@ -74,7 +132,6 @@
             margin: 0 auto 32px;
         }
 
-        /* 中文字体缩小50% */
         .hero p {
             font-size: 14px;
             color: #555;
@@ -86,6 +143,8 @@
             color: #bbbbbb;
             text-align: center;
             padding: 32px 20px;
+            position: relative;
+            z-index: 1;
         }
 
         footer p {
@@ -94,33 +153,41 @@
 
         @media (max-width: 768px) {
             header {
-                flex-direction: column;
-                gap: 16px;
                 padding: 16px 24px;
             }
 
-            nav a {
-                margin: 0 12px;
+            .logo {
                 font-size: 16px;
             }
 
             .hero h1 {
                 font-size: 48px;
-                gap:8px;
+                gap: 8px;
             }
-            .hero p{
-                font-size:10px;
+
+            .hero p {
+                font-size: 10px;
+            }
+
+            .bg-flow .blob {
+                width: 360px;
+                height: 360px;
+                filter: blur(80px);
             }
         }
     </style>
 </head>
 <body>
 
+    <div class="bg-flow">
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
     <header>
-        <div class="logo">jisocoo</div>
-        <nav>
-            <a href="#">nostalgia</a>
-        </nav>
+        <div class="logo">nostalgia</div>
     </header>
 
     <section class="hero">
